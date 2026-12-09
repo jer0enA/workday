@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.7
+
+- Workday now exits cleanly when Home Assistant stops or updates it (no more
+  "did not handle SIGTERM" warning in the Supervisor log).
+
 ## 0.3.6
 
 - Security: Python 3.14.11 (CVE-2026-119170).

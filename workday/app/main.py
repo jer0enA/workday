@@ -7,6 +7,8 @@ import logging
 import os
 import re
 import secrets
+import signal
+import sys
 import time
 from pathlib import Path
 from typing import Annotated, Literal
@@ -717,6 +719,9 @@ def main() -> None:
     import uvicorn
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+    # Exit 0 on stop. Uvicorn shuts down gracefully and then re-raises SIGTERM to this handler;
+    # with the default handler the process would die by the signal (exit 143).
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
     dev_mode = os.environ.get("DEV_MODE") == "1"
     cfg = None
     if supervisor.available():
