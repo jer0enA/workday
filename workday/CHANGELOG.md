@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.6
+
+- Security: Python 3.14.11 (CVE-2026-119170).
+- Updated FastAPI 0.165.0, Uvicorn 0.55.0, SQLAlchemy 2.1.9 and PyMySQL 1.2.4.
+
 ## 0.3.5
 
 - Security: include the latest Alpine security fixes in the image (zlib
