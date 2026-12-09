@@ -43,13 +43,13 @@ jobs:
         with:
           dockerfile: workday/Dockerfile
       - name: Lint add-on config
-        uses: frenck/action-addon-linter@d51677290aef26cdfc835271dd3c7343ce502809 # v2.21.2
+        uses: frenck/action-addon-linter@479f4f053b96ed00a83ce2c7d8f858e22475aa98 # v2.21.3
         with:
           path: ./workday
       - name: Build image
         run: docker build -t workday-addon:ci workday/
       - name: Scan image
-        uses: anchore/scan-action@27805bf3b4e84b4a5c980df22ed233c00390a439 # v7.4.2
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
         with:
           image: workday-addon:ci
           severity-cutoff: high
