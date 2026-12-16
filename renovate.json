@@ -15,9 +15,8 @@
       "groupName": "python dependencies"
     },
     {
-      "description": "Python minor/major upgrades (e.g. 3.14 -> 3.15) are done by hand once all wheels are available; patch releases still come in automatically",
-      "matchDatasources": ["docker"],
-      "matchPackageNames": ["python"],
+      "description": "Python minor/major upgrades (e.g. 3.14 -> 3.15) are done by hand once all wheels are available, in the Dockerfile and in CI alike; patch releases still come in automatically",
+      "matchDepNames": ["python"],
       "matchUpdateTypes": ["minor", "major"],
       "enabled": false
     },
