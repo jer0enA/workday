@@ -1,0 +1,31 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>jer0enA/renovate"],
+  "schedule": ["before 9am on monday"],
+  "pip_requirements": {
+    "enabled": false
+  },
+  "pip-compile": {
+    "managerFilePatterns": ["/(^|/)requirements(-dev)?\\.txt$/"]
+  },
+  "packageRules": [
+    {
+      "description": "All Python packages in one PR, like the old Dependabot group",
+      "matchManagers": ["pip-compile"],
+      "groupName": "python dependencies"
+    },
+    {
+      "description": "Python minor/major upgrades (e.g. 3.14 -> 3.15) are done by hand once all wheels are available; patch releases still come in automatically",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["python"],
+      "matchUpdateTypes": ["minor", "major"],
+      "enabled": false
+    },
+    {
+      "description": "Keep the dev DB on the same major version as the one we test against",
+      "matchPackageNames": ["mariadb"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    }
+  ]
+}
